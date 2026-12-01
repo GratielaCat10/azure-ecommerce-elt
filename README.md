@@ -286,7 +286,6 @@ The serious problems are **extra rows**, not damage to real rows, so the valid d
 - **Azure Data Factory**.
 - **Azure Databricks** workspace (Premium tier, required for Unity Catalog) with a single-node, dedicated-access cluster that auto-terminates after 20 minutes.
 - **Synapse workspace** and a **dedicated SQL pool** `dwh_ecommerce` at the lowest performance level (DW100c).
-- A **budget with alerts**, created before any resource.
 
 ### Step 2: Access between services
 
@@ -299,7 +298,6 @@ The serious problems are **extra rows**, not damage to real rows, so the valid d
 | ADF to Databricks | linked service `ls_databricks` using a personal access token, stored encrypted by ADF and never committed |
 | ADF to Synapse | linked service `ls_synapse`; the ADF identity is created as a database user (`CREATE USER ... FROM EXTERNAL PROVIDER`) |
 
-A small test notebook receiving a `process_date` widget validated the ADF to Databricks link before building the real notebooks.
 
 ### Step 3: Bronze, ingestion with ADF
 
@@ -361,7 +359,7 @@ Each run prints, per entity, how many rows were read, how many duplicates were r
 
 | Gold table | Built from |
 |---|---|
-| `customers` | silver customers, current day (new and changed customers) |
+| `customers` | silver customers, current day |
 | `products` | silver products, current day |
 | `order_lines` | order lines joined with their order (customer, channel, payment method, country) for the current day, plus `line_amount = round(unit_price * quantity * (1 - discount), 2)` |
 | `returns` | current day's returns, enriched with the product, the customer and the date of the original order by joining with the order lines and orders of **all days** |
@@ -458,7 +456,7 @@ All procedures run inside `BEGIN TRY / BEGIN TRANSACTION / COMMIT`, with `ROLLBA
 
 ### Step 8: Orchestration and scheduling
 
-- The **schedule trigger** `tr_daily_2300` runs every day at **23:00** in the Romanian time zone.
+- The **schedule trigger** `daily_trigger` runs every day at **23:00** in the Romanian time zone.
 - It passes the processing date to the pipeline. The trigger time is UTC, so it is converted first:
 
 ```
@@ -529,17 +527,6 @@ Verified row counts after the three sample days.
 - Sales of a customer who moved are split across the city versions valid on each order date, and returns point to the versions valid on the original order date.
 - Re-running the last loaded day leaves all counts unchanged.
 
-### Screenshots
-
-| | |
-|---|---|
-| Successful pipeline run | ![Run](docs/05-adf-run-success.png) |
-| Failed run, file missing | ![Missing file](docs/06-adf-run-file-missing.png) |
-| Trigger run | ![Trigger](docs/07-adf-trigger-run.png) |
-| SCD2 on customers | ![SCD2 customers](docs/10-synapse-scd2-customers.png) |
-| SCD2 on products | ![SCD2 products](docs/11-synapse-scd2-products.png) |
-| Final counts | ![Counts](docs/12-synapse-counts.png) |
-
 ---
 
 ## 10. Known limitations
@@ -550,7 +537,6 @@ Verified row counts after the three sample days.
 - **Dimensions come from master feeds.** A correction of a master file for an already loaded day may leave a zero-length dimension version.
 - **No file-level checks.** A file with a wrong date on every row would not stop the pipeline.
 - **The dedicated SQL pool is not started automatically.** It must be online when the pipeline runs, otherwise the staging copy fails.
-- **The Databricks access token expires** and must be renewed in `ls_databricks`.
 - The pipeline uses an **interactive cluster**; production workloads usually run on job clusters.
 
 ---
@@ -559,11 +545,8 @@ Verified row counts after the three sample days.
 
 - A quarantine table for rejected rows, with the reason for rejection
 - A load log table in Synapse (rows loaded per run)
-- Validation and file-level checks (empty files, wrong dates, duplicate keys)
 - Starting and pausing the SQL pool from the pipeline
-- Job clusters or Databricks workflows, and Key Vault for secrets
 - Dimensions for channel and payment method
-- Order status changing over time, handled with `MERGE` in silver
 - Alerts on pipeline failure (email or Teams)
 - CI/CD for ADF and Databricks through Git integration
 - A Power BI report on top of the star schema
@@ -598,6 +581,5 @@ UNION ALL SELECT 'fact_returns', COUNT(*), NULL FROM dwh.fact_returns;
 
 - The **dedicated SQL pool** is billed while it is running: pause it after every working session.
 - The Databricks cluster auto-terminates after inactivity.
-- Keep the **budget alerts** enabled; they warn but do not stop resources.
 - Stop the trigger when the project is not in use, otherwise a night run fails if the pool is paused.
 - When finished, delete the **resource group** to remove every resource at once (the Databricks managed resource group is removed with the workspace), and revoke the Databricks access token.
