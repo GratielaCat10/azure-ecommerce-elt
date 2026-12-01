@@ -1,0 +1,509 @@
+order_id,order_date,customer_id,channel,payment_method,ship_country
+2001,2026-11-03,137,web,card,Romania
+2002,2026-11-03,106,MARKETPLACE,card,Hungary
+2003,2026-11-03,81,web,BANK_TRANSFER,Germany
+2004,2026-11-03,105,mobile app,paypal,Hungary
+2005,2026-11-03,68,mobile_app,bank_transfer,Romania
+2006,2026-11-03,28,web,card,Austria
+2007,2026-11-03,58,mobile_app,card,Romania
+2008,2026-11-03,71,mobile_app,card,Hungary
+2009,2026-11-03,7,mobile_app,bank_transfer,Romania
+2010,2026-11-03,128,web,card,Hungary
+2011,2026-11-03,137,Web,card,Romania
+2012,2026-11-03,63,marketplace,card,Romania
+2013,2026-11-03,75,mobile_app,card,Romania
+2014,2026-11-03,127,marketplace,paypal,Romania
+2015,2026-11-03,69,mobile_app,paypal,Romania
+2016,2026-11-03,104,marketplace,cash_on_delivery,Romania
+2017,2026-11-03,78,web,card,Romania
+2018,2026-11-03,41,web,paypal,Romania
+2019,2026-11-03,120,mobile_app,card,Romania
+2020,2026-11-03,29,web,bank_transfer,Romania
+2021,2026-11-03,34,web,paypal,Austria
+2022,2026-11-03,104,mobile_app,CARD,Romania
+2023,2026-11-03,107,marketplace,bank_transfer,Romania
+2024,2026-11-03,144,mobile_app,card,Romania
+2025,2026-11-03,107,web,card,Hungary
+2026,2026-11-03,4,marketplace ,card,Romania
+2027,2026-11-03,128,web,card,Hungary
+2028,2026-11-03,63,web,bank_transfer,Romania
+2029,2026-11-03,2,marketplace,paypal,Hungary
+2030,2026-11-03,87,Mobile App,bank_transfer,Romania
+2031,2026-11-03,26,marketplace,bank_transfer,Romania
+2032,2026-11-03,63,marketplace,bank_transfer,Romania
+2033,2026-11-03,71,mobile_app,Card ,Hungary
+2034,2026-11-03,12,Web,card,Romania
+2035,2026-11-03,128,web,card,Hungary
+2036,03/11/2026,77,marketplace,cash_on_delivery,Romania
+2037,2026-11-03,145,marketplace ,cash_on_delivery,Germany
+2038,2026-11-03,70,web,bank_transfer,Romania
+2039,2026-11-03,90,web,card,Germany
+2040,2026-11-03,122,web,card,Romania
+2041,2026-11-03,32,web,bank_transfer,Romania
+2042,03/11/2026,137,marketplace,card,Romania
+2043,2026-11-03,28,web,paypal,Austria
+2044,2026-11-03,150,web,card,Romania
+2045,2026-11-03,96,marketplace,card,Romania
+2046,2026-11-03,78,mobile_app,paypal,Romania
+2047,2026-11-03,32,web,cash on delivery,Romania
+2048,2026-11-03,86,web,Bank Transfer,Hungary
+2049,2026-11-03,83,web,card,Romania
+2050,2026-11-03,148,web,card,Romania
+2051,2026-11-03,126,web,cash_on_delivery,Romania
+2052,2026-11-03,73,web,paypal,Romania
+2053,2026-11-03,59,web,card,Hungary
+2054,2026-11-03,59,web,paypal,Hungary
+2055,2026-11-03,57,web,card,Romania
+2056,2026-11-03,3,marketplace,card,Romania
+2057,2026-11-03,6,web,bank_transfer,Austria
+2058,2026-11-03,113,web,PAYPAL,Romania
+2059,2026-11-03,39,marketplace,card,Romania
+2060,2026-11-03,62,web,card,Hungary
+2061,2026-11-03,105,web,cash_on_delivery,Hungary
+2062,2026-11-03,92,marketplace,paypal,Austria
+2063,2026-11-03,55,mobile_app,paypal,Romania
+2064,2026-11-03,113,web,card,Romania
+2065,2026-11-03,24,mobile_app,cash_on_delivery,Germany
+2066,2026-11-03,71,mobile_app,bank_transfer,Hungary
+2067,2026-11-03,16,web,Card ,Hungary
+2068,2026-11-03,80,web,CARD,Romania
+2069,2026-11-03,15,web,paypal,Hungary
+2070,2026-11-03,142,marketplace,bank_transfer,Romania
+2071,2026-11-03,99,web,bank_transfer,Romania
+2072,2026-11-03,37,web,cash_on_delivery,Romania
+2073,2026-11-03,92,MOBILE_APP,paypal,Austria
+2074,2026-11-03,53,marketplace,card,Romania
+2075,2026-11-03,78,web,card,Austria
+2076,2026-11-03,26,web,bank_transfer,Romania
+2077,2026-11-03,76,web,card,Romania
+2078,2026-11-03,17,mobile_app,card,Romania
+2079,2026-11-03,23,web,paypal,Romania
+2080,2026-11-03,88,marketplace,Card ,Romania
+2081,2026-11-03,76,web,bank_transfer,Romania
+2082,2026-11-03,45,web,card,Hungary
+2083,2026-11-03,9,web,card,Hungary
+2084,2026-11-03,64,web,card,Germany
+2085,2026-11-03,139,web,paypal,Romania
+2086,2026-11-03,107,mobile_app,bank_transfer,Hungary
+2087,2026-11-03,9,web,card,Romania
+2088,2026-11-03,141,mobile_app,card,Germany
+2089,2026-11-03,64,web,card,Germany
+2090,2026-11-03,87,mobile app,paypal,Romania
+2091,03/11/2026,1,web,cash_on_delivery,Romania
+2092,2026-11-03,47,mobile app,bank_transfer,Romania
+2093,2026-11-03,118,web,card,Hungary
+2094,2026-11-03,50,marketplace,paypal,Hungary
+2095,2026-11-03,25,marketplace,card,Hungary
+2096,2026-11-03,14,marketplace, card,Hungary
+2097,2026-11-03,139,marketplace,card,Romania
+2098,2026-11-03,122,web,card,Romania
+2099,2026-11-03,7,Mobile App,card,Romania
+2100,2026-11-03,139,web,Bank Transfer,Romania
+2101,2026-11-03,124,MARKETPLACE,card,Romania
+2102,2026-11-03,54,WEB,bank_transfer,Romania
+2103,2026-11-03,99,Web,cash_on_delivery,Romania
+2104,2026-11-03,39,mobile_app,PAYPAL,Romania
+2105,2026-11-03,38,web,card,Austria
+2106,2026-11-03,108,mobile_app,bank_transfer,Romania
+2107,2026-11-03,31,web,card,Romania
+2108,2026-11-03,54,mobile_app,card,Germany
+2109,2026-11-03,54,marketplace,card,Romania
+2110,2026-11-03,23,mobile_app,bank_transfer,Romania
+2111,2026-11-03,125,web,bank_transfer,Austria
+2112,2026-11-03,102,web,bank_transfer,Romania
+2113,2026-11-03,130,web,paypal,Romania
+2114,2026-11-03,79,web,card,Romania
+2115,2026-11-03,27,mobile_app,bank_transfer,Romania
+2116,2026-11-03,42,web,bank_transfer,Hungary
+2117,2026-11-03,54,Web,card,Romania
+2118,2026-11-03,142, web,cash_on_delivery,Romania
+2119,2026-11-03,36,marketplace,bank_transfer,Romania
+2120,2026-11-03,104,web,CARD,Romania
+2121,2026-11-03,19,web, card,Austria
+2122,2026-11-03,144,web,card,Germany
+2123,2026-11-03,97,web,bank_transfer,Romania
+2124,2026-11-03,65,marketplace,card,Romania
+2125,2026-11-03,52,web,CARD,Romania
+2126,2026-11-03,54,mobile_app,paypal,Romania
+2127,2026-11-03,34,mobile_app,bank_transfer,Austria
+2128,2026-11-03,90,marketplace,bank_transfer,Germany
+2129,2026-11-03,130,mobile_app,bank_transfer,Romania
+2130,2026-11-03,37,mobile_app,card,Austria
+2131,2026-11-03,113,web,card,Romania
+2132,2026-11-03,85,web,PAYPAL,Romania
+2133,2026-11-03,117,mobile_app,Card ,Romania
+2134,2026-11-03,116,mobile_app,paypal,Romania
+2135,2026-11-03,6,mobile_app,cash on delivery,Austria
+2136,2026-11-03,4,web,paypal,Romania
+2137,2026-11-03,138,web,paypal,Romania
+2138,2026-11-03,24,web,paypal,Germany
+2139,2026-11-03,87,web,bank_transfer,Romania
+2140,2026-11-03,113,web,card,Romania
+2141,2026-11-03,76,web,card,Romania
+2142,2026-11-03,1,mobile_app,card,Romania
+2143,2026-11-03,2,mobile_app,paypal,Hungary
+2144,2026-11-03,101,mobile_app,card,Austria
+2145,2026-11-03,135,mobile_app,card,Hungary
+2146,2026-11-03,52, web,bank_transfer,Romania
+2147,2026-11-03,82,web,card,Romania
+2148,2026-11-03,141,mobile_app,PAYPAL,Germany
+2149,2026-11-03,124,marketplace,card,Romania
+2150,2026-11-03,82,mobile_app,card,Romania
+2151,2026-11-03,99,mobile_app,card,Romania
+2152,2026-11-03,145,MOBILE_APP,card,Germany
+2153,2026-11-03,120,mobile_app,cash_on_delivery,Romania
+2154,2026-11-03,63,mobile_app,cash on delivery,Romania
+2155,2026-11-03,104,mobile_app,paypal,Romania
+2156,2026-11-03,50,Web,paypal,Hungary
+2157,2026-11-03,139,web,bank_transfer,Romania
+2158,2026-11-03,15,web,Bank Transfer,Hungary
+2159,2026-11-03,34,mobile_app,card,Austria
+2160,2026-11-03,52,MOBILE_APP,card,Romania
+2161,2026-11-03,31,web,paypal,Romania
+2162,2026-11-03,90,web,Cash On Delivery,Germany
+2163,2026-11-03,107,mobile_app,card,Hungary
+2164,2026-11-03,134,WEB,card,Romania
+2165,2026-11-03,76,marketplace,card,Romania
+2166,03/11/2026,94,web,card,Romania
+2167,2026-11-03,90,Web,paypal,Germany
+2168,2026-11-03,1,web,card,Romania
+2169,2026-11-03,107,web,Cash On Delivery,Hungary
+2170,2026-11-03,4,web,bank_transfer,Romania
+2171,2026-11-03,83,web,card,Romania
+2172,2026-11-03,150,web,bank_transfer,Romania
+2173,2026-11-03,119,web,BANK_TRANSFER,Romania
+2174,2026-11-03,76,mobile_app,card,Romania
+2175,2026-11-03,48,web,card,Austria
+2176,2026-11-03,126,Web,bank_transfer,Romania
+2177,2026-11-03,129,web,card,Romania
+2178,2026-11-03,56,marketplace,card,Austria
+2179,2026-11-03,17,mobile_app,card,Romania
+2180,2026-11-03,88,marketplace,card,Romania
+2181,2026-11-03,96,MARKETPLACE,paypal,Romania
+2182,2026-11-03,141,web,card,Germany
+2183,2026-11-03,134,mobile_app,paypal,Romania
+2184,2026-11-03,35,web,card,Austria
+2185,2026-11-03,38,MARKETPLACE,bank_transfer,Austria
+2186,2026-11-03,150,web, card,Romania
+2187,2026-11-03,50,web,cash_on_delivery,Hungary
+2188,2026-11-03,69,marketplace,cash_on_delivery,Romania
+2189,2026-11-03,46,MARKETPLACE,card,Germany
+2190,2026-11-03,60,marketplace,paypal,Romania
+2191,2026-11-03,85,web,card,Romania
+2192,2026-11-03,44, web,bank_transfer,Romania
+2193,2026-11-03,62,Web,paypal,Hungary
+2194,2026-11-03,53,web,CARD,Germany
+2195,03/11/2026,17,web,card,Romania
+2196,2026-11-03,119,web,card,Romania
+2197,2026-11-03,134,Mobile App,bank_transfer,Romania
+2198,2026-11-03,74,web,bank_transfer,Romania
+2199,2026-11-03,31,mobile_app,card,Romania
+2200,2026-11-03,97,MARKETPLACE,card,Romania
+2201,2026-11-03,81,mobile_app,Card ,Germany
+2202,2026-11-03,83,web,paypal,Romania
+2203,2026-11-03,90,WEB,card,Germany
+2204,2026-11-03,108,WEB,card,Romania
+2205,2026-11-03,7,mobile_app,BANK_TRANSFER,Romania
+2206,2026-11-03,15,web,card,Hungary
+2207,2026-11-03,15,Web,paypal,Hungary
+2208,2026-11-03,24,marketplace,card,Germany
+2209,2026-11-03,146,mobile_app,CARD,Austria
+2210,2026-11-03,110,marketplace,paypal,Hungary
+2211,2026-11-03,100,web,card,Romania
+2212,2026-11-03,105,MARKETPLACE,card,Hungary
+2213,2026-11-03,6,web,Cash On Delivery,Austria
+2214,2026-11-03,32,web,bank_transfer,Romania
+2215,2026-11-03,120,marketplace,paypal,Romania
+2216,2026-11-03,70,marketplace,Card ,Romania
+2217,2026-11-03,77,WEB,card,Romania
+2218,2026-11-03,113,web,card,Romania
+2219,2026-11-03,12,Web,cash_on_delivery,Romania
+2220,2026-11-03,120,mobile_app,bank_transfer,Romania
+2221,2026-11-03,103,marketplace,card,Austria
+2222,2026-11-03,61,web,cash_on_delivery,Germany
+2223,03/11/2026,75,web,card,Romania
+2224,2026-11-03,12,mobile_app,paypal,Romania
+2225,2026-11-03,31,mobile_app,card,Romania
+2226,2026-11-03,37,WEB,card,Austria
+2227,2026-11-03,132,mobile_app,cash_on_delivery,Romania
+2228,2026-11-03,17,marketplace,bank_transfer,Romania
+2229,2026-11-03,44,WEB,card,Romania
+2230,2026-11-03,20,mobile_app,card,Romania
+2231,2026-11-03,43,mobile_app,PAYPAL,Hungary
+2232,2026-11-03,2,mobile_app,card,Hungary
+2233,03/11/2026,41,marketplace,paypal,Austria
+2234,2026-11-03,109,mobile_app,paypal,Romania
+2235,2026-11-03,116,mobile_app,CARD,Romania
+2236,2026-11-03,57,web,card,Romania
+2237,2026-11-03,106,mobile app,card,Hungary
+2238,2026-11-03,93,web,cash_on_delivery,Austria
+2239,2026-11-03,136,web, card,Romania
+2240,2026-11-03,121,web,paypal,Romania
+2241,2026-11-03,35,mobile_app,card,Austria
+2242,2026-11-03,89,marketplace,paypal,Austria
+2243,2026-11-03,118,mobile_app,card,Romania
+2244,2026-11-03,46,marketplace,card,Germany
+2245,2026-11-03,86,Web,paypal,Hungary
+2246,2026-11-03,61,MOBILE_APP,paypal,Germany
+2247,2026-11-03,47,marketplace,card,Romania
+2248,2026-11-03,30,WEB,card,Romania
+2249,2026-11-03,6,marketplace,cash_on_delivery,Austria
+2250,2026-11-03,113,mobile_app,card,Romania
+2251,2026-11-03,123,WEB,card,Hungary
+2252,2026-11-03,98,mobile_app,card,Romania
+2253,2026-11-03,37,Web,card,Austria
+2254,2026-11-03,3,Web,paypal,Romania
+2255,2026-11-03,95,WEB,paypal,Austria
+2256,2026-11-03,30,web,CARD,Romania
+2257,03/11/2026,83,web,paypal,Romania
+2258,2026-11-03,146,marketplace,card,Austria
+2259,2026-11-03,1,web,Bank Transfer,Austria
+2260,2026-11-03,87,Marketplace,card,Romania
+2261,2026-11-03,150,mobile_app,card,Romania
+2262,2026-11-03,51,web,paypal,Hungary
+2263,2026-11-03,123, web,card,Romania
+2264,2026-11-03,125,marketplace,card,Austria
+2265,03/11/2026,73,mobile_app,card,Romania
+2266,2026-11-03,47,marketplace,paypal,Romania
+2267,2026-11-03,103,web,card,Austria
+2268,2026-11-03,93,mobile_app,paypal,Austria
+2269,2026-11-03,72,mobile app,bank_transfer,Romania
+2270,2026-11-03,29,marketplace ,paypal,Romania
+2271,2026-11-03,112,web,card,Hungary
+2272,2026-11-03,32,marketplace,bank_transfer,Romania
+2273,2026-11-03,21,web,card,Romania
+2274,2026-11-03,11,marketplace,cash_on_delivery,Romania
+2275,2026-11-03,67,mobile_app,paypal,Austria
+2276,2026-11-03,19,mobile_app,card,Austria
+2277,2026-11-03,51,web,bank_transfer,Hungary
+2278,2026-11-03,37,marketplace,card,Austria
+2279,2026-11-03,69,web,card,Romania
+2280,2026-11-03,117,web,card,Romania
+2281,2026-11-03,68,mobile_app,PayPal,Romania
+2282,2026-11-03,84,Mobile App,paypal,Austria
+2283,2026-11-03,22,Web,bank_transfer,Romania
+2284,2026-11-03,17,mobile_app,card,Romania
+2285,2026-11-03,147,web,PAYPAL,Romania
+2286,2026-11-03,93,mobile_app,paypal,Austria
+2287,2026-11-03,3,mobile_app,paypal,Romania
+2288,2026-11-03,85,mobile_app,card,Romania
+2289,2026-11-03,2,marketplace, card,Hungary
+2290,2026-11-03,12,mobile_app,bank_transfer,Romania
+2291,2026-11-03,57,web, card,Romania
+2292,2026-11-03,99,mobile_app,CARD,Romania
+2293,2026-11-03,94,web,card,Romania
+2294,2026-11-03,119,web,card,Romania
+2295,2026-11-03,27,Mobile App,card,Romania
+2296,2026-11-03,29,web,CARD,Romania
+2297,2026-11-03,80,web,paypal,Romania
+2298,2026-11-03,131,marketplace,Cash On Delivery,Romania
+2299,2026-11-03,109,web,card,Romania
+2300,2026-11-03,101,web,card,Austria
+2301,2026-11-03,15,web,bank_transfer,Hungary
+2302,2026-11-03,132,WEB,card,Romania
+2303,03/11/2026,148,mobile_app,cash_on_delivery,Romania
+2304,2026-11-03,88,mobile_app,paypal,Romania
+2305,2026-11-03,51,mobile_app,CARD,Hungary
+2306,2026-11-03,100,web,card,Romania
+2307,2026-11-03,97,MOBILE_APP,card,Romania
+2308,2026-11-03,140,web,Bank Transfer,Romania
+2309,2026-11-03,17,mobile_app,card,Romania
+2310,2026-11-03,78,mobile_app,bank_transfer,Romania
+2311,2026-11-03,107,web,bank_transfer,Hungary
+2312,2026-11-03,53,marketplace,bank_transfer,Romania
+2313,2026-11-03,127,mobile_app,bank_transfer,Romania
+2314,2026-11-03,10,web,card,Romania
+2315,2026-11-03,16,mobile_app, card,Hungary
+2316,2026-11-03,119,mobile_app,Bank Transfer,Romania
+2317,2026-11-03,19, web,card,Austria
+2318,2026-11-03,63,web,card,Romania
+2319,2026-11-03,43,mobile_app,Card ,Hungary
+2320,2026-11-03,104,marketplace,Card ,Romania
+2321,2026-11-03,2,mobile_app,Bank Transfer,Hungary
+2322,2026-11-03,54,mobile_app,card,Romania
+2323,2026-11-03,148,mobile_app,paypal,Romania
+2324,2026-11-03,56,web,cash_on_delivery,Austria
+2325,2026-11-03,90,web,card,Germany
+2326,2026-11-03,149,web,bank_transfer,Austria
+2327,2026-11-03,92,marketplace,card,Austria
+2328,2026-11-03,114,marketplace,card,Romania
+2329,2026-11-03,144,marketplace ,card,Romania
+2330,2026-11-03,93,web,card,Austria
+2331,2026-11-03,125,mobile_app,card,Austria
+2332,2026-11-03,77,mobile_app,card,Romania
+2333,2026-11-03,123,web,card,Romania
+2334,2026-11-03,97,web,card,Romania
+2335,2026-11-03,51,mobile_app,paypal,Hungary
+2336,2026-11-03,84,mobile_app,card,Austria
+2337,03/11/2026,51,mobile_app,bank_transfer,Hungary
+2338,2026-11-03,60, web,cash_on_delivery,Romania
+2339,2026-11-03,44,mobile_app,paypal,Romania
+2340,2026-11-03,74,web,paypal,Romania
+2341,2026-11-03,53,web,paypal,Romania
+2342,2026-11-03,94,mobile_app,paypal,Romania
+2343,2026-11-03,56,web,cash_on_delivery,Austria
+2344,2026-11-03,74,marketplace,cash_on_delivery,Romania
+2345,2026-11-03,22,web,card,Romania
+2346,2026-11-03,58,web,paypal,Romania
+2347,2026-11-03,54,web,BANK_TRANSFER,Romania
+2348,2026-11-03,145,mobile_app,card,Germany
+2349,2026-11-03,68,web,card,Romania
+2350,2026-11-03,4,web,paypal,Romania
+2351,2026-11-03,47,web,paypal,Romania
+2352,2026-11-03,110,web,card,Hungary
+2353,2026-11-03,25,mobile_app,Card ,Hungary
+2354,2026-11-03,25,web,card,Germany
+2355,2026-11-03,57,web,paypal,Romania
+2356,2026-11-03,54,mobile_app,cash_on_delivery,Romania
+2357,2026-11-03,73,web,bank_transfer,Romania
+2358,2026-11-03,6,mobile_app, card,Austria
+2359,2026-11-03,109,web,card,Romania
+2360,2026-11-03,33,mobile_app,bank_transfer,Romania
+2361,2026-11-03,107,web,paypal,Hungary
+2362,2026-11-03,85,Web,card,Romania
+2363,2026-11-03,31,web,card,Romania
+2364,2026-11-03,71,marketplace,card,Hungary
+2365,2026-11-03,6, web,bank_transfer,Austria
+2366,2026-11-03,106,marketplace,paypal,Hungary
+2367,2026-11-03,46,marketplace,card,Romania
+2368,2026-11-03,58,web,cash_on_delivery,Romania
+2369,2026-11-03,24,web,PAYPAL,Germany
+2370,2026-11-03,55, web,cash_on_delivery,Romania
+2371,2026-11-03,60,marketplace,card,Romania
+2372,2026-11-03,34,mobile_app,card,Austria
+2373,2026-11-03,147,mobile_app,cash_on_delivery,Romania
+2374,2026-11-03,42,web,cash_on_delivery,Hungary
+2375,2026-11-03,28,marketplace,cash_on_delivery,Austria
+2376,2026-11-03,83,web,bank_transfer,Romania
+2377,2026-11-03,48,web,card,Romania
+2378,2026-11-03,69, web,card,Romania
+2379,2026-11-03,109,web, card,Romania
+2380,2026-11-03,12,marketplace,cash_on_delivery,Austria
+2381,2026-11-03,77,mobile_app,card,Romania
+2382,2026-11-03,4, web,bank_transfer,Romania
+2383,2026-11-03,7,web,Cash On Delivery,Romania
+2384,2026-11-03,14,mobile_app,cash_on_delivery,Hungary
+2385,2026-11-03,25,MOBILE_APP,cash_on_delivery,Hungary
+2386,2026-11-03,53,web,paypal,Romania
+2387,2026-11-03,141,web, card,Germany
+2388,2026-11-03,136,mobile_app,cash_on_delivery,Romania
+2389,2026-11-03,16,marketplace,card,Hungary
+2390,2026-11-03,149,mobile_app,Card ,Austria
+2391,2026-11-03,96,web,cash_on_delivery,Romania
+2392,2026-11-03,84,mobile_app,paypal,Austria
+2393,2026-11-03,119,web,CARD,Austria
+2394,2026-11-03,73,marketplace,card,Romania
+2395,2026-11-03,40,web,card,Austria
+2396,2026-11-03,80,web,cash_on_delivery,Romania
+2397,2026-11-03,109,web,paypal,Romania
+2398,2026-11-03,103,web,card,Austria
+2399,03/11/2026,26,web,paypal,Romania
+2400,2026-11-03,141,Mobile App,bank_transfer,Germany
+2401,2026-11-03,43,mobile_app,cash_on_delivery,Hungary
+2402,2026-11-03,123,marketplace,card,Romania
+2403,2026-11-03,47,web,paypal,Romania
+2404,2026-11-03,10,web, card,Romania
+2405,2026-11-03,150,web, card,Romania
+2406,2026-11-03,89,web,card,Hungary
+2407,2026-11-03,33,web,card,Romania
+2408,2026-11-03,1,MARKETPLACE,paypal,Romania
+2409,2026-11-03,20,MARKETPLACE,card,Romania
+2410,2026-11-03,26,web,card,Romania
+2411,2026-11-03,139,mobile_app,card,Hungary
+2412,2026-11-03,27,mobile_app,card,Romania
+2413,2026-11-03,25,web,paypal,Hungary
+2414,2026-11-03,126,mobile_app,card,Romania
+2415,2026-11-03,132,web,card,Austria
+2416,2026-11-03,32,web,cash_on_delivery,Romania
+2417,2026-11-03,98,marketplace,card,Romania
+2418,2026-11-03,81,mobile_app,bank_transfer,Germany
+2419,2026-11-03,87,web,paypal,Romania
+2420,2026-11-03,47,web,PayPal,Romania
+2421,2026-11-03,113,marketplace,PayPal,Romania
+2422,2026-11-03,133,web,card,Romania
+2423,2026-11-03,109,marketplace,bank_transfer,Romania
+2424,2026-11-03,136,marketplace,bank_transfer,Romania
+2425,2026-11-03,17,web,card,Romania
+2426,2026-11-03,99,mobile_app,bank_transfer,Hungary
+2427,2026-11-03,150,mobile_app,card,Romania
+2428,2026-11-03,81,mobile_app,Cash On Delivery,Germany
+2429,2026-11-03,142,web,bank_transfer,Romania
+2430,2026-11-03,53,web,card,Romania
+2431,2026-11-03,135,web,bank_transfer,Hungary
+2432,2026-11-03,141,mobile_app,cash_on_delivery,Germany
+2433,2026-11-03,94,mobile_app,PAYPAL,Romania
+2434,2026-11-03,106,mobile_app,card,Hungary
+2435,2026-11-03,79,mobile_app,BANK_TRANSFER,Romania
+2436,2026-11-03,48,web,paypal,Austria
+2437,2026-11-03,81,web,card,Germany
+2438,2026-11-03,145,mobile_app,bank_transfer,Germany
+2439,2026-11-03,3,mobile_app,paypal,Romania
+2440,2026-11-03,31,mobile_app,bank_transfer,Romania
+2441,2026-11-03,75,Web,paypal,Hungary
+2442,2026-11-03,51,web,card,Hungary
+2443,2026-11-03,94,marketplace,cash_on_delivery,Romania
+2444,2026-11-03,55,web,paypal,Romania
+2445,2026-11-03,99,web,card,Romania
+2446,2026-11-03,16,mobile_app,card,Hungary
+2447,2026-11-03,50,mobile_app, card,Hungary
+2448,03/11/2026,104,marketplace,paypal,Romania
+2449,2026-11-03,71,marketplace,card,Austria
+2450,2026-11-03,108,mobile_app,cash_on_delivery,Romania
+2451,2026-11-03,96,web,cash_on_delivery,Romania
+2452,2026-11-03,50,web,bank_transfer,Hungary
+2453,2026-11-03,65,marketplace,card,Romania
+2454,2026-11-03,145,web,paypal,Germany
+2455,2026-11-03,145,marketplace,card,Germany
+2456,2026-11-03,6,mobile app,bank_transfer,Austria
+2457,2026-11-03,106,web,card,Hungary
+2458,2026-11-03,74,mobile_app,cash_on_delivery,Austria
+2459,03/11/2026,1,mobile_app,card,Romania
+2460,2026-11-03,96,web,card,Romania
+2461,2026-11-03,4,web,cash_on_delivery,Romania
+2462,2026-11-03,48,Mobile App,card,Austria
+2463,2026-11-03,104,web,bank_transfer,Romania
+2464,03/11/2026,122,web,cash_on_delivery,Romania
+2465,2026-11-03,62,mobile_app,card,Hungary
+2466,2026-11-03,122,mobile_app,card,Romania
+2467,2026-11-03,126,mobile_app,PAYPAL,Romania
+2468,2026-11-03,68,marketplace,bank_transfer,Romania
+2469,2026-11-03,26,Marketplace,cash_on_delivery,Romania
+2470,2026-11-03,99,web,card,Romania
+2471,2026-11-03,3,Web,paypal,Romania
+2472,2026-11-03,134,mobile_app,card,Romania
+2473,2026-11-03,59,Web,paypal,Hungary
+2474,2026-11-03,115,marketplace,bank_transfer,Romania
+2475,2026-11-03,111,mobile_app,bank_transfer,Romania
+2476,2026-11-03,71,web, card,Hungary
+2477,2026-11-03,146,mobile_app,card,Austria
+2478,2026-11-03,120,mobile_app,card,Romania
+2479,2026-11-03,133,marketplace,CARD,Romania
+2480,2026-11-03,15,web,card,Hungary
+2481,2026-11-03,73,marketplace,bank_transfer,Romania
+2482,2026-11-03,143,web,CARD,Romania
+2483,2026-11-03,122,mobile_app, card,Romania
+2484,2026-11-03,69,marketplace,paypal,Romania
+2485,2026-11-03,11,web,card,Romania
+2486,2026-11-03,43,web,card,Hungary
+2487,2026-11-03,86,marketplace,cash_on_delivery,Hungary
+2488,2026-11-03,97,marketplace,Card ,Romania
+2489,2026-11-03,139,WEB,card,Romania
+2490,2026-11-03,14,mobile_app,PAYPAL,Hungary
+2491,2026-11-03,60,marketplace,card,Romania
+2492,2026-11-03,41,web, card,Romania
+2493,2026-11-03,145,mobile_app,card,Germany
+2494,2026-11-03,25,web,card,Hungary
+2495,2026-11-03,34,web,bank_transfer,Austria
+2496,2026-11-03,45,marketplace,card,Hungary
+2497,2026-11-03,16,web,card,Hungary
+2498,2026-11-03,97,Marketplace,card,Romania
+2499,2026-11-03,79,mobile_app,cash_on_delivery,Romania
+2500,2026-11-03,84,mobile_app,card,Austria
+2385,2026-11-03,25,MOBILE_APP,cash_on_delivery,Hungary
+2326,2026-11-03,149,web,bank_transfer,Austria
+2226,2026-11-03,37,WEB,card,Austria
+2320,2026-11-03,104,marketplace,Card ,Romania
+2034,2026-11-03,12,Web,card,Romania
+90021,2026-11-03,99999,web,card,Romania
+90022,2026-11-03,99999,web,card,Romania
+90023,2026-11-03,99999,web,card,Romania

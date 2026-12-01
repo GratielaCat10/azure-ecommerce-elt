@@ -1,0 +1,155 @@
+{
+    "name": "pl_ingest_entity",
+    "properties": {
+        "activities": [
+            {
+                "name": "check_file",
+                "type": "GetMetadata",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "dataset": {
+                        "referenceName": "ds_landing_file",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "file_name": {
+                                "value": "@concat(pipeline().parameters.entity, '_', pipeline().parameters.process_date, '.csv')",
+                                "type": "Expression"
+                            }
+                        }
+                    },
+                    "fieldList": [
+                        "exists"
+                    ],
+                    "storeSettings": {
+                        "type": "AzureBlobFSReadSettings",
+                        "recursive": true,
+                        "enablePartitionDiscovery": false
+                    },
+                    "formatSettings": {
+                        "type": "BinaryReadSettings"
+                    }
+                }
+            },
+            {
+                "name": "check_file_exists",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "check_file",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@activity('check_file').output.exists",
+                        "type": "Expression"
+                    },
+                    "ifFalseActivities": [
+                        {
+                            "name": "fail_file_missing",
+                            "type": "Fail",
+                            "dependsOn": [],
+                            "userProperties": [],
+                            "typeProperties": {
+                                "message": {
+                                    "value": "@concat('The file ', pipeline().parameters.entity, '_', pipeline().parameters.process_date, '.csv does not exist in landing.')",
+                                    "type": "Expression"
+                                },
+                                "errorCode": {
+                                    "value": "FileNotFound",
+                                    "type": "Expression"
+                                }
+                            }
+                        }
+                    ],
+                    "ifTrueActivities": [
+                        {
+                            "name": "copy_landing_to_bronze",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "BinarySource",
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSReadSettings",
+                                        "recursive": true
+                                    },
+                                    "formatSettings": {
+                                        "type": "BinaryReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "BinarySink",
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSWriteSettings"
+                                    }
+                                },
+                                "enableStaging": false
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "ds_landing_file",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "file_name": {
+                                            "value": "@concat(pipeline().parameters.entity, '_', pipeline().parameters.process_date, '.csv')",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "ds_bronze_file",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "file_name": {
+                                            "value": "@concat(pipeline().parameters.entity, '_', pipeline().parameters.process_date, '.csv')",
+                                            "type": "Expression"
+                                        },
+                                        "folder_path": {
+                                            "value": "@concat(pipeline().parameters.entity, '/', formatDateTime(pipeline().parameters.process_date, 'yyyy/MM/dd'))",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "entity": {
+                "type": "string",
+                "defaultValue": "customers"
+            },
+            "process_date": {
+                "type": "string",
+                "defaultValue": "2026-11-01"
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-11-23T11:35:34Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

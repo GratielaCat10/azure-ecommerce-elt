@@ -1,0 +1,13 @@
+{
+    "name": "ls_databricks",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "AzureDatabricks",
+        "typeProperties": {
+            "domain": "https://adb-7405619870502876.16.azuredatabricks.net",
+            "existingClusterId": "1122-105309-659ipl8s",
+            "encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNy..."
+        }
+    }
+}

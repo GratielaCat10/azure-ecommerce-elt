@@ -1,0 +1,356 @@
+{
+    "name": "pl_daily_ecommerce_elt",
+    "properties": {
+        "activities": [
+            {
+                "name": "foreach_entity",
+                "type": "ForEach",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.entities",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "run_ingest_entity",
+                            "type": "ExecutePipeline",
+                            "dependsOn": [],
+                            "policy": {
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "pipeline": {
+                                    "referenceName": "pl_ingest_entity",
+                                    "type": "PipelineReference"
+                                },
+                                "waitOnCompletion": true,
+                                "parameters": {
+                                    "entity": {
+                                        "value": "@item()",
+                                        "type": "Expression"
+                                    },
+                                    "process_date": {
+                                        "value": "@pipeline().parameters.process_date",
+                                        "type": "Expression"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "nb_silver_masterdata",
+                "type": "DatabricksNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "foreach_entity",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebookPath": "/Project Gratiela/01_silver_masterdata",
+                    "baseParameters": {
+                        "process_date": {
+                            "value": "@pipeline().parameters.process_date",
+                            "type": "Expression"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "nb_silver_transactions",
+                "type": "DatabricksNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "nb_silver_masterdata",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebookPath": "/Project Gratiela/02_silver_transactions",
+                    "baseParameters": {
+                        "process_date": {
+                            "value": "@pipeline().parameters.process_date",
+                            "type": "Expression"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "nb_silver_to_gold",
+                "type": "DatabricksNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "nb_silver_transactions",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebookPath": "/Project Gratiela/03_silver_to_gold",
+                    "baseParameters": {
+                        "process_date": {
+                            "value": "@pipeline().parameters.process_date",
+                            "type": "Expression"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "foreach_staging",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "nb_silver_to_gold",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@createArray('customers', 'products', 'order_lines', 'returns')",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "run_load_staging_entity",
+                            "type": "ExecutePipeline",
+                            "dependsOn": [],
+                            "policy": {
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "pipeline": {
+                                    "referenceName": "pl_load_staging_entity",
+                                    "type": "PipelineReference"
+                                },
+                                "waitOnCompletion": true,
+                                "parameters": {
+                                    "entity": {
+                                        "value": "@item()",
+                                        "type": "Expression"
+                                    },
+                                    "process_date": {
+                                        "value": "@pipeline().parameters.process_date",
+                                        "type": "Expression"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "sp_load_dim_customer",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "foreach_staging",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.00:30:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dwh].[usp_load_dim_customer]",
+                    "storedProcedureParameters": {
+                        "process_date": {
+                            "value": {
+                                "value": "@pipeline().parameters.process_date",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_synapse",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "sp_load_dim_product",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp_load_dim_customer",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.00:30:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dwh].[usp_load_dim_product]",
+                    "storedProcedureParameters": {
+                        "process_date": {
+                            "value": {
+                                "value": "@pipeline().parameters.process_date",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_synapse",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "sp_load_fact_order_lines",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp_load_dim_product",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.00:30:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dwh].[usp_load_fact_order_lines]",
+                    "storedProcedureParameters": {
+                        "process_date": {
+                            "value": {
+                                "value": "@pipeline().parameters.process_date",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_synapse",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "sp_load_fact_returns",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp_load_fact_order_lines",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.00:30:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dwh].[usp_load_fact_returns]",
+                    "storedProcedureParameters": {
+                        "process_date": {
+                            "value": {
+                                "value": "@pipeline().parameters.process_date",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "parameters": {
+            "process_date": {
+                "type": "string",
+                "defaultValue": "2026-11-01"
+            },
+            "entities": {
+                "type": "array",
+                "defaultValue": [
+                    "customers",
+                    "products",
+                    "orders",
+                    "order_items",
+                    "returns"
+                ]
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-11-30T09:23:45Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

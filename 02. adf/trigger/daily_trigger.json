@@ -1,0 +1,42 @@
+{
+    "name": "daily_trigger",
+    "properties": {
+        "annotations": [],
+        "runtimeState": "Stopped",
+        "pipelines": [
+            {
+                "pipelineReference": {
+                    "referenceName": "pl_daily_ecommerce_elt",
+                    "type": "PipelineReference"
+                },
+                "parameters": {
+                    "process_date": "@formatDateTime(convertFromUtc(trigger().scheduledTime, 'GTB Standard Time'), 'yyyy-MM-dd')",
+                    "entities": [
+                        "customers",
+                        "products",
+                        "orders",
+                        "order_items",
+                        "returns"
+                    ]
+                }
+            }
+        ],
+        "type": "ScheduleTrigger",
+        "typeProperties": {
+            "recurrence": {
+                "frequency": "Day",
+                "interval": 1,
+                "startTime": "2026-12-03T07:47:00",
+                "timeZone": "GTB Standard Time",
+                "schedule": {
+                    "minutes": [
+                        0
+                    ],
+                    "hours": [
+                        23
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+product_id,product_name,category,brand,list_price
+3,Bluetooth Speaker Mini,ELECTRONICS,Soundly,44.85
+8,Denim Jacket Classic,fashion,Northwear,62.91
+14,Smart LED Desk Lamp,Home,Lumio,45.0
+15, Non-stick Frying Pan 28cm ,Home,Cookwell,39.48
+22,Insulated Water Bottle 750ml,Sports,Aquafit,19.9
+35,Noise Cancelling Headphones,Electronics,Soundly,199.0
+36,Air Fryer 5L,Home,Cookwell,89.9
+37,Trail Running Shoes,Sports,Stridex,109.0
+3,Bluetooth Speaker Mini,ELECTRONICS,Soundly,44.85
+9001,Bogus Product,Home,Nobrand,-5.0

@@ -1,0 +1,38 @@
+product_id,product_name,category,brand,list_price
+1,Wireless Earbuds Pro,Electronics,Soundly,79.9
+2,Smartphone Case Slim,electronics,Shieldo,14.5
+3,Bluetooth Speaker Mini,Electronics,Soundly,39.0
+4,USB-C Fast Charger 65W,Electronics,Voltix,29.9
+5,4K Action Camera,Electronics,Snapix,149.0
+6, Mechanical Keyboard ,Electronics,Keyra,89.9
+7,Cotton T-Shirt Basic,FASHION,Northwear,12.99
+8,Denim Jacket Classic,Fashion,Northwear,69.9
+9, Running Sneakers Air ,Sports,Stridex,99.0
+10,Leather Wallet Slim,fashion,Craftly,34.9
+11,Wool Scarf Winter,Fashion,Craftly,24.5
+12,Yoga Mat Pro,Sports,Stridex,29.9
+13,Adjustable Dumbbell Set,SPORTS,IronPeak,119.0
+14,Smart LED Desk Lamp,Electronics,Lumio,45.0
+15,Non-stick Frying Pan 28cm,Home,Cookwell,32.9
+16,Ceramic Dinner Set 12 pcs,Home,Cookwell,59.9
+17,Memory Foam Pillow,Home,Sleepwell,27.9
+18,Cotton Bed Sheets Set,Home,Sleepwell,44.9
+19,Robot Vacuum Cleaner,Home,Cleanbot,229.0
+20,Electric Kettle 1.7L,Home,Cookwell,28.9
+21,Hiking Backpack 40L,SPORTS,Stridex,64.9
+22,Insulated Water Bottle 750ml,Home,Aquafit,19.9
+23,Cycling Helmet,Sports,IronPeak,54.9
+24, Moisturizing Face Cream ,Beauty,Dermia,18.9
+25,Vitamin C Serum,Beauty,Dermia,22.5
+26,Hair Dryer Ionic,Beauty,Glamora,39.9
+27,Eau de Parfum 50ml,Beauty,Glamora,59.0
+28,Electric Toothbrush,Beauty,Dermia,49.9
+29,Fiction Bestseller Paperback,Books,Pagewise,11.9
+30,Mediterranean Cookbook,Books,Pagewise,21.9
+31,Data Engineering Handbook,Books,Pagewise,39.9
+32,Kids Adventure Book Set,Books,Pagewise,16.5
+33,Smartwatch Fit,electronics,Voltix,129.0
+34,Portable Power Bank 20000mAh,Electronics,Voltix,35.9
+12,Yoga Mat Pro,Sports,Stridex,29.9
+23,Cycling Helmet,Sports,IronPeak,54.9
+9000,Bogus Product,Home,Nobrand,-5.0

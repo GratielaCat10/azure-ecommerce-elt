@@ -1,0 +1,85 @@
+{
+    "name": "pl_load_staging_entity",
+    "properties": {
+        "activities": [
+            {
+                "name": "copy_gold_to_staging",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "ParquetSource",
+                        "storeSettings": {
+                            "type": "AzureBlobFSReadSettings",
+                            "recursive": true,
+                            "wildcardFolderPath": {
+                                "value": "@concat('export/', pipeline().parameters.entity, '/', formatDateTime(pipeline().parameters.process_date, 'yyyy/MM/dd'))",
+                                "type": "Expression"
+                            },
+                            "wildcardFileName": "*.parquet",
+                            "enablePartitionDiscovery": false
+                        },
+                        "formatSettings": {
+                            "type": "ParquetReadSettings"
+                        }
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": {
+                            "value": "@concat('TRUNCATE TABLE staging.', pipeline().parameters.entity)",
+                            "type": "Expression"
+                        },
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false
+                },
+                "inputs": [
+                    {
+                        "referenceName": "ds_gold_export_parquet",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "folder_path": {
+                                "value": "@concat('export/', pipeline().parameters.entity, '/', formatDateTime(pipeline().parameters.process_date, 'yyyy/MM/dd'))",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "ds_synapse_table",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "table_name": {
+                                "value": "@pipeline().parameters.entity",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ]
+            }
+        ],
+        "parameters": {
+            "entity": {
+                "type": "string",
+                "defaultValue": "customers"
+            },
+            "process_date": {
+                "type": "string",
+                "defaultValue": "2026-11-01"
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-11-30T08:30:22Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}
